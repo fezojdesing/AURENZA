@@ -43,13 +43,13 @@ export default function DashboardWorkspace({onNavigate}:Props){
     <section className="editorial-hero">
       <div className="editorial-hero-copy">
         <div className="eyebrow"><Sparkles size={14}/> TU ESPACIO, A TU RITMO</div>
-        <h1>{greeting},<br/>demos forma a tus <em>ideas.</em></h1>
-        <p>Un espacio para pensar con claridad, organizar lo importante y avanzar a tu propio ritmo.</p>
+        <h1>{greeting},<br/><span className="welcome-line">qué bueno tenerte</span><br/><em>de vuelta.</em></h1>
+        <p>Este espacio es tuyo. Respira, organiza tus ideas y sigue construyendo todo eso que tienes en mente.</p>
         <button className="primary-button hero-cta" onClick={()=>onNavigate("Mis tareas")}><Plus size={17}/> Nueva actividad <ArrowUpRight size={15}/></button>
       </div>
       <div className="editorial-hero-image" role="img" aria-label="Fotografía editorial de montañas y paisaje">
-        <span className="hero-image-index">01</span>
-        <div className="hero-image-caption"><span>PAUSA / PERSPECTIVA</span><span>UN DÍA A LA VEZ</span></div>
+        <span className="hero-image-index">A.</span>
+        <div className="hero-image-caption"><span>AURENZA — ESPACIO PERSONAL</span><span>ORGANIZA · PLANEA · LOGRA</span></div>
       </div>
       <span className="hero-side-note">ORGANIZA · PLANEA · LOGRA</span>
     </section>
