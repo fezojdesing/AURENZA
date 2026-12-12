@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { CalendarDays, ChevronLeft, ChevronRight, Clock, Download } from "lucide-react";
 import { getSupabaseClient } from "../lib/supabase";
-import ICloudConnectPanel from "./icloud-connect-panel";
 
 type Activity={id:string;title:string;course_id:string|null;due_date:string|null;status:string|null};
 type Course={id:string;name:string;color:string|null};
@@ -89,7 +88,6 @@ export default function CalendarWorkspace(){
 
   return <div className="calendar-workspace">
     <div className="welcome-row"><div><div className="eyebrow"><CalendarDays size={14}/> TUS FECHAS, EN PERSPECTIVA</div><h1>Calendario<span className="orange-period">.</span></h1><p className="intro">Visualiza tus entregas y organiza mejor tu tiempo.</p></div><button type="button" className="calendar-export-button" onClick={exportToICloud}><Download size={15}/> Exportar a iCloud (.ics)</button></div>
-    <ICloudConnectPanel />
     <div className="calendar-layout">
       <section className="panel calendar-month-panel">
         <div className="calendar-month-header"><div><h2>{monthNames[month.getMonth()]} <span>{month.getFullYear()}</span></h2><p>Selecciona un día para ver tus entregas.</p></div><div className="calendar-nav"><button onClick={()=>moveMonth(-1)} aria-label="Mes anterior"><ChevronLeft size={17}/></button><button onClick={()=>moveMonth(1)} aria-label="Mes siguiente"><ChevronRight size={17}/></button></div></div>
