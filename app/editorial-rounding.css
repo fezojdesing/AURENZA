@@ -318,3 +318,56 @@ h1,h2,h3,.brand-name,.stat-card>strong,.focus-number{font-family:'Space Grotesk'
 @media(prefers-reduced-motion:reduce){
   .sidebar,.nav-item,.nav-item svg,.nav-item>span,.brand-name,.profile-details{transition:none!important}
 }
+
+
+/* AURENZA · Typography pairing refinement: editorial serif + calm modern sans */
+:root{
+  --type-display:'Instrument Serif',Georgia,serif;
+  --type-interface:'DM Sans',Arial,sans-serif;
+}
+html,body,button,input,textarea,select{
+  font-family:var(--type-interface);
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,
+.section-heading h2,.panel-heading h2,
+.module-hero h1,.calendar-month-header h2,
+.editorial-form-panel .panel-heading h2,
+.editorial-course-list .panel-heading h2{
+  font-family:var(--type-display)!important;
+  font-weight:400!important;
+  letter-spacing:-.025em;
+}
+.editorial-hero h1{font-family:var(--type-display)!important;font-weight:400!important}
+.editorial-hero h1 .welcome-line{font-family:var(--type-interface)!important;font-weight:500!important;letter-spacing:-.045em}
+.editorial-hero h1 em{font-family:var(--type-display)!important;font-weight:400!important}
+p,.intro,.section-heading p,.panel-heading p,
+.stat-top,.stat-card>small,.task-info small,.task-info strong,
+.focus-note,.focus-footer,.quick-card small,
+.course-item-copy small,.note-copy small,.activity-description,
+.activity-meta>span,.agenda-item small,.breadcrumb,
+.privacy-indicator,.workspace-label,.nav-item,
+.auth-description,.auth-form label,.auth-switch,
+.editorial-course-card>p{
+  font-family:var(--type-interface);
+  font-weight:400;
+}
+.nav-item{font-weight:500}
+.nav-item.active{font-weight:600}
+.stat-card>strong,.focus-number,.grade-course-summary>span:nth-of-type(2),
+.grade-record>b,.module-hero-index span{
+  font-family:var(--type-interface)!important;
+  font-weight:500!important;
+  letter-spacing:-.045em;
+}
+.brand-name,.auth-brand{font-family:var(--type-interface)!important;font-weight:700}
+.eyebrow,.editorial-label,.editorial-kicker,.course-edition,
+.editorial-course-card-footer label{
+  font-family:var(--type-interface);
+  font-weight:600;
+}
+.primary-button,.text-button,.panel-link,.secondary-button,
+.auth-submit,.signout-button{font-family:var(--type-interface);font-weight:600}
+.editorial-course-card h3{font-family:var(--type-display)!important;font-weight:400!important;font-size:22px;letter-spacing:-.02em}
