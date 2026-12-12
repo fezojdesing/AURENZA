@@ -6,7 +6,7 @@ import { getSupabaseClient } from "../lib/supabase";
 
 type Course={id:string;name:string;color:string|null;term:number|null};
 type Grade={id:string;course_id:string|null;title:string;grade:number;weight:number|null;graded_at:string|null};
-type CourseSummary=Course&{items:Grade[];weightTotal:number;finalGrade:number|null;complete:boolean};
+type CourseSummary=Course&{items:Grade[];weightTotal:number;finalGrade:number|null;provisionalGrade:number|null;complete:boolean};
 function localDateInput(){const now=new Date();return [now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");}
 
 export default function GradesWorkspace(){
@@ -53,29 +53,32 @@ export default function GradesWorkspace(){
   const summaries=useMemo<CourseSummary[]>(()=>courses.map(course=>{
     const items=grades.filter(g=>g.course_id===course.id);const weightTotal=items.reduce((s,g)=>s+Number(g.weight??0),0);
     const complete=items.length>0&&items.every(g=>g.weight!==null)&&Math.abs(weightTotal-100)<0.001;
-    const finalGrade=complete?items.reduce((s,g)=>s+Number(g.grade)*Number(g.weight)/100,0):null;
-    return {...course,items,weightTotal,complete,finalGrade};
+    const weightedPoints=items.reduce((s,g)=>s+Number(g.grade)*Number(g.weight??0),0);
+    const provisionalGrade=weightTotal>0?weightedPoints/weightTotal:null;
+    const finalGrade=complete?provisionalGrade:null;
+    return {...course,items,weightTotal,complete,finalGrade,provisionalGrade};
   }),[courses,grades]);
   const terms=useMemo(()=>Array.from({length:5},(_,i)=>{
     const term=i+1;const subjects=summaries.filter(s=>s.term===term);const completed=subjects.filter(s=>s.complete&&s.finalGrade!==null);
     const allComplete=subjects.length>0&&completed.length===subjects.length;
     return {term,subjects,average:allComplete?completed.reduce((s,c)=>s+(c.finalGrade??0),0)/subjects.length:null,allComplete};
   }),[summaries]);
-  const completedTerms=terms.filter(t=>t.allComplete&&t.average!==null);
-  const generalAverage=completedTerms.length>0?completedTerms.reduce((s,t)=>s+(t.average??0),0)/completedTerms.length:null;
+  const gradedSubjects=summaries.filter(s=>s.provisionalGrade!==null);
+  const completedTerms=terms.filter(t=>t.withGrades>0);
+  const generalAverage=gradedSubjects.length>0?gradedSubjects.reduce((s,c)=>s+(c.provisionalGrade??0),0)/gradedSubjects.length:null;
   const unassigned=summaries.filter(s=>s.term===null).length;
 
   return <div className="grades-workspace">
     <div className="welcome-row"><div><div className="eyebrow"><Award size={14}/> TU ESFUERZO TAMBIÉN CUENTA</div><h1>Calificaciones<span className="orange-period">.</span></h1><p className="intro">Controla las ponderaciones, el promedio de cada materia y tu avance en los cinco cuatrimestres.</p></div></div>
     <div className="grade-summary-grid">
-      <article className="stat-card"><div className="stat-top"><span>{completedTerms.length===5?"Promedio general final":"Promedio acumulado"}</span><span className="stat-icon navy-soft"><Award size={17}/></span></div><strong>{generalAverage===null?"—":(generalAverage*10).toFixed(1)}</strong><small>{generalAverage===null?"Completa tu primer cuatrimestre":completedTerms.length===5?"Los cinco cuatrimestres · "+(generalAverage*10).toFixed(1)+"/10":"Provisional · promedio de "+completedTerms.length+" de 5 cuatrimestres completos"}</small></article>
+      <article className="stat-card"><div className="stat-top"><span>{completedTerms.length===5?"Promedio general final":"Promedio acumulado"}</span><span className="stat-icon navy-soft"><Award size={17}/></span></div><strong>{generalAverage===null?"—":generalAverage.toFixed(1)}</strong><small>{generalAverage===null?"Completa tu primer cuatrimestre":completedTerms.length===5?"Los cinco cuatrimestres · "+(generalAverage*10).toFixed(1)+"/10":"Provisional · promedio de "+completedTerms.length+" de 5 cuatrimestres completos"}</small></article>
       <article className="stat-card"><div className="stat-top"><span>Evaluaciones</span><span className="stat-icon orange-soft"><Pencil size={17}/></span></div><strong>{String(grades.length).padStart(2,"0")}</strong><small>Registros guardados</small></article>
       <article className="stat-card"><div className="stat-top"><span>Materias asignadas</span><span className="stat-icon blue-soft"><GraduationCap size={17}/></span></div><strong>{summaries.filter(s=>s.term!==null).length}</strong><small>{unassigned?unassigned+" sin cuatrimestre":"De "+courses.length+" materias"}</small></article>
     </div>
     <section className="panel" style={{marginBottom:22}}>
       <div className="panel-heading"><div><h2>Tu avance académico</h2><p>Promedio por cuatrimestre y resultado acumulado.</p></div><span className="course-count">{completedTerms.length}/05</span></div>
-      <div className="grade-summary-grid">{terms.map(t=><article className="stat-card" key={t.term}><div className="stat-top"><span>{["Primer","Segundo","Tercer","Cuarto","Quinto"][t.term-1]} cuatrimestre</span><span className="stat-icon navy-soft">{t.allComplete?"✓":t.subjects.length?String(t.subjects.length):"—"}</span></div><strong>{t.average===null?"—":(t.average*10).toFixed(1)}</strong><small>{t.subjects.length===0?"Sin materias asignadas":t.allComplete?t.subjects.length+" materias · completo":t.subjects.length+" materias · "+t.subjects.filter(s=>s.complete).length+" con ponderación completa"}</small></article>)}</div>
-      <p className="intro" style={{marginTop:12,fontSize:13}}>Tu promedio acumulado se actualiza al completar cada cuatrimestre. Al terminar los cinco, se convertirá en tu promedio general final.</p>
+      <div className="grade-summary-grid">{terms.map(t=><article className="stat-card" key={t.term}><div className="stat-top"><span>{["Primer","Segundo","Tercer","Cuarto","Quinto"][t.term-1]} cuatrimestre</span><span className="stat-icon navy-soft">{t.allComplete?"✓":t.subjects.length?String(t.subjects.length):"—"}</span></div><strong>{t.average===null?"—":t.average.toFixed(1)}</strong><small>{t.subjects.length===0?"Sin materias asignadas":t.allComplete?t.subjects.length+" materias · completo":t.withGrades+" de "+t.subjects.length+" materias con avance"}</small></article>)}</div>
+      <p className="intro" style={{marginTop:12,fontSize:13}}>El promedio provisional se actualiza con cada calificación registrada. Cada materia queda cerrada cuando sus ponderaciones suman 100%.</p>
     </section>
     <div className="grades-layout">
       <section className="panel grade-form-panel">
@@ -93,7 +96,7 @@ export default function GradesWorkspace(){
         <div className="panel-heading"><div><h2>Materias y evaluaciones</h2><p>La calificación final se calcula cuando las ponderaciones suman 100%.</p></div><span className="course-count">{String(grades.length).padStart(2,"0")}</span></div>
         {loading?<div className="course-empty">Cargando calificaciones...</div>:courses.length===0?<div className="course-empty"><span className="empty-icon"><Award size={22}/></span><strong>Aún no hay materias</strong><span>Primero agrega tus materias y asígnales su cuatrimestre.</span></div>:<div className="grade-list">
           {summaries.map(s=><article className="panel" key={s.id} style={{padding:16,marginBottom:12}}>
-            <div className="grade-course-summary"><span className="course-swatch" style={{background:s.color||"#34516F"}}/><strong>{s.name}</strong><span>{s.finalGrade===null?"En progreso":(s.finalGrade*10).toFixed(1)+" / 10"}</span></div>
+            <div className="grade-course-summary"><span className="course-swatch" style={{background:s.color||"#34516F"}}/><strong>{s.name}</strong><span>{s.finalGrade===null?(s.provisionalGrade===null?"Sin notas":s.provisionalGrade.toFixed(1)+" provisional"):s.finalGrade.toFixed(1)+" / 10"}</span></div>
             <small>{s.term?"Cuatrimestre "+s.term:"Asigna un cuatrimestre en Mis materias"} · {s.items.length} evaluaciones · {s.weightTotal.toFixed(1)}% de 100%</small>
             {s.weightTotal>100.001?<p className="course-error">La ponderación supera el 100%. Ajusta los porcentajes.</p>:s.complete?<p className="intro" style={{fontSize:12,marginTop:6}}>Ponderación completa · calificación final calculada</p>:<p className="intro" style={{fontSize:12,marginTop:6}}>Faltan {(100-s.weightTotal).toFixed(1)} puntos porcentuales para completar la materia.</p>}
             {s.items.map(item=><div className="grade-record" key={item.id}><div><strong>{item.title}</strong><small>{item.weight}% · {item.graded_at?new Intl.DateTimeFormat("es-MX",{day:"numeric",month:"short",year:"numeric"}).format(new Date(item.graded_at+"T12:00:00")):"Sin fecha"}</small></div><b>{Number(item.grade).toFixed(1)}</b><button className="activity-icon-button" onClick={()=>editItem(item)} aria-label={"Editar "+item.title}><Pencil size={14}/></button><button className="activity-icon-button danger" onClick={()=>void deleteGrade(item.id)} aria-label={"Eliminar "+item.title}><Trash2 size={14}/></button></div>)}
