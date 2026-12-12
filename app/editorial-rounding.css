@@ -84,3 +84,169 @@
 .editorial-course-card-footer select:focus{border-color:#B77A5F}
 @media(max-width:900px){.editorial-courses-layout{grid-template-columns:1fr}.editorial-course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.editorial-kicker{font-size:7px;letter-spacing:1px;margin-bottom:17px}.module-hero{padding:23px 20px;border-radius:21px;min-height:160px}.module-hero-index{gap:8px}.module-hero-index span{font-size:54px}.module-hero-index small{font-size:7px}.module-hero h1{font-size:36px}.editorial-form-panel,.editorial-course-list{padding:19px 17px;border-radius:19px}.editorial-course-grid{grid-template-columns:1fr}.editorial-course-card{min-height:195px}.editorial-course-card h3{font-size:18px}}
+
+
+/* AURENZA · Editorial Cinema / immersive welcome + iconography */
+:root{
+  --editorial-paper:#F1F0EC;
+  --editorial-ink:#202326;
+  --editorial-rust:#A65F43;
+  --editorial-muted:#BDBAB2;
+}
+body{font-family:'DM Sans',sans-serif}
+h1,h2,h3,.brand-name,.stat-card>strong,.focus-number{font-family:'Space Grotesk',sans-serif}
+.editorial-hero{
+  isolation:isolate;
+  display:flex;
+  align-items:flex-end;
+  position:relative;
+  min-height:min(740px,calc(100svh - 112px));
+  margin: -34px -46px 48px;
+  border-radius:0;
+  overflow:hidden;
+  background:#252729;
+  box-shadow:none;
+}
+.editorial-hero-image{
+  position:absolute;
+  z-index:-2;
+  inset:0;
+  min-height:100%;
+  border-radius:0;
+  background-image:url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2400&q=90');
+  background-size:cover;
+  background-position:center 54%;
+  filter:saturate(.68) contrast(1.04);
+}
+.editorial-hero-image:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg,rgba(17,19,20,.83) 0%,rgba(17,19,20,.64) 39%,rgba(17,19,20,.15) 100%),
+    linear-gradient(0deg,rgba(17,19,20,.58) 0%,transparent 36%,rgba(17,19,20,.12) 100%);
+}
+.editorial-hero-copy{
+  width:min(790px,76%);
+  min-height:inherit;
+  padding:clamp(44px,7vw,104px) clamp(30px,6vw,88px);
+  justify-content:center;
+  align-items:flex-start;
+}
+.editorial-hero .eyebrow{
+  color:#E3B49C;
+  font-size:10px;
+  letter-spacing:2.2px;
+  margin-bottom:23px;
+}
+.editorial-hero .eyebrow svg{color:#D18B6B;width:17px;height:17px}
+.editorial-hero h1{
+  max-width:780px;
+  margin:0;
+  color:#F8F5EF;
+  font-family:'Instrument Serif',Georgia,serif;
+  font-size:clamp(66px,8.4vw,124px);
+  font-weight:400;
+  letter-spacing:-.045em;
+  line-height:.82;
+}
+.editorial-hero h1 .welcome-line{font-family:'Space Grotesk',sans-serif;font-size:.48em;letter-spacing:-.055em;font-weight:500;line-height:1.1}
+.editorial-hero h1 em{
+  display:inline-block;
+  margin-top:10px;
+  color:#D18B6B;
+  font-family:'Instrument Serif',Georgia,serif;
+  font-size:1.12em;
+  font-weight:400;
+  letter-spacing:-.035em;
+}
+.editorial-hero-copy>p{
+  max-width:430px;
+  margin-top:27px;
+  color:#E0DDD6;
+  font-size:13px;
+  line-height:1.85;
+}
+.editorial-hero .hero-cta{
+  margin-top:31px;
+  min-height:49px;
+  padding:0 21px!important;
+  border:1px solid #D18B6B!important;
+  border-radius:999px!important;
+  background:#A65F43!important;
+  color:#fff!important;
+  font-size:11px;
+  letter-spacing:.2px;
+}
+.editorial-hero .hero-cta:hover{background:#874B37!important;border-color:#E0A083!important;transform:translateY(-2px)}
+.hero-image-index{
+  top:clamp(26px,4vw,54px);
+  right:clamp(26px,5vw,68px);
+  color:#FFFFFF55;
+  font-family:'Instrument Serif',Georgia,serif;
+  font-size:clamp(110px,17vw,230px);
+  font-weight:400;
+  letter-spacing:-.08em;
+}
+.hero-image-caption{
+  left:clamp(26px,5vw,68px);
+  right:clamp(26px,5vw,68px);
+  bottom:25px;
+  padding-top:15px;
+  border-top:1px solid #FFFFFF55;
+  color:#F3EEE7;
+  font-size:8px;
+  letter-spacing:1.7px;
+}
+.hero-side-note{right:clamp(17px,2.5vw,34px);top:50%;transform:translateY(-50%);color:#F3EEE7B8;letter-spacing:2.2px}
+.editorial-section-heading h2,.editorial-quick-section h2{font-family:'Instrument Serif',Georgia,serif;font-size:35px;font-weight:400;letter-spacing:-.4px}
+.panel-heading h2{font-family:'Space Grotesk',sans-serif}
+.editorial-label{letter-spacing:2px}
+.stat-card>strong,.focus-number{font-family:'Space Grotesk',sans-serif;font-weight:500}
+.brand-name{font-family:'Space Grotesk',sans-serif;letter-spacing:2.8px}
+.nav-item{gap:14px;font-size:12px;letter-spacing:.1px}
+.nav-item svg{
+  width:19px;height:19px;
+  padding:2px;
+  stroke-width:1.65;
+  color:#C7BFB5;
+  transition:transform .2s ease,color .2s ease;
+}
+.nav-item:hover svg{color:#E4B39B;transform:translateY(-1px)}
+.nav-item.active svg{color:#FFF1E9;stroke-width:1.9}
+.stat-icon,.quick-icon,.focus-icon,.editorial-course-symbol{
+  width:39px;height:39px;
+  border-radius:13px;
+  display:grid;place-items:center;
+}
+.stat-icon svg,.quick-icon svg,.focus-icon svg{width:19px;height:19px;stroke-width:1.55}
+.quick-card{border-radius:17px;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.quick-card:hover{border-radius:17px}
+.round-arrow,.date-tile,.status{border-radius:12px}
+@media(max-width:1050px){
+  .editorial-hero{margin:-30px -27px 40px;min-height:610px}
+  .editorial-hero-copy{width:85%;padding:55px 42px}
+  .editorial-hero h1{font-size:clamp(64px,9vw,104px)}
+}
+@media(max-width:720px){
+  .editorial-hero{
+    min-height:calc(100svh - 62px);
+    margin:-24px -16px 35px;
+    align-items:center;
+  }
+  .editorial-hero-image{min-height:100%;background-position:58% center}
+  .editorial-hero-image:after{
+    background:linear-gradient(90deg,rgba(17,19,20,.72),rgba(17,19,20,.27)),linear-gradient(0deg,rgba(17,19,20,.64),transparent 58%);
+  }
+  .editorial-hero-copy{width:100%;min-height:calc(100svh - 62px);padding:65px 25px 78px;justify-content:center}
+  .editorial-hero .eyebrow{font-size:8px;letter-spacing:1.7px;margin-bottom:21px}
+  .editorial-hero h1{font-size:clamp(61px,15vw,88px);line-height:.85}
+  .editorial-hero h1 .welcome-line{font-size:.44em}
+  .editorial-hero h1 em{font-size:1.04em}
+  .editorial-hero-copy>p{font-size:12px;max-width:310px;margin-top:22px}
+  .editorial-hero .hero-cta{margin-top:25px}
+  .hero-image-index{top:22px;right:22px;font-size:104px}
+  .hero-image-caption{left:22px;right:22px;bottom:18px;font-size:7px;letter-spacing:1px}
+  .hero-side-note{display:none}
+  .editorial-section-heading h2,.editorial-quick-section h2{font-size:30px}
+}
