@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { GraduationCap, Plus, X } from "lucide-react";
+import { GraduationCap, Plus, X, ArrowUpRight, BookOpen, Layers3 } from "lucide-react";
 import { getSupabaseClient } from "../lib/supabase";
 
 type Course = { id: string; name: string; description: string | null; color: string | null; term: number | null };
@@ -13,12 +13,11 @@ export default function CoursesWorkspace() {
   const [error, setError] = useState("");
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
-  const [color, setColor] = useState("#27496D");
+  const [color, setColor] = useState("#A65F43");
   const [term, setTerm] = useState("");
 
   async function loadCourses() {
-    setLoading(true);
-    setError("");
+    setLoading(true); setError("");
     try {
       const supabase = getSupabaseClient();
       const { data: { user }, error: userError } = await supabase.auth.getUser();
@@ -48,7 +47,7 @@ export default function CoursesWorkspace() {
         user_id: user.id, name: name.trim(), description: description.trim() || null, color, term: term ? Number(term) : null
       });
       if (insertError) throw insertError;
-      setName(""); setDescription(""); setColor("#27496D"); setTerm("");
+      setName(""); setDescription(""); setColor("#A65F43"); setTerm("");
       await loadCourses();
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "No pudimos guardar la materia.");
@@ -66,28 +65,40 @@ export default function CoursesWorkspace() {
     }
   }
 
-  return <div className="courses-workspace">
-    <div className="welcome-row"><div><div className="eyebrow"><GraduationCap size={14}/> ORGANIZA TU VIDA ACADÉMICA</div><h1>Mis materias<span className="orange-period">.</span></h1><p className="intro">Administra tus cursos y mantén todo en un mismo lugar.</p></div></div>
-    <div className="courses-layout">
-      <section className="panel course-form-panel">
-        <div className="panel-heading"><div><h2>Nueva materia</h2><p>Agrega un curso a tu espacio personal.</p></div><span className="focus-icon"><Plus size={18}/></span></div>
+  const termNames = ["", "Primer", "Segundo", "Tercer", "Cuarto", "Quinto"];
+  return <div className="courses-workspace editorial-courses">
+    <div className="editorial-kicker"><span>CUADERNO DIGITAL / ORGANIZACIÓN ACADÉMICA</span><span>VOL. 02 — MATERIAS</span></div>
+    <section className="module-hero courses-hero">
+      <div><div className="eyebrow"><GraduationCap size={14}/> TU MAPA ACADÉMICO</div><h1>Mis materias<span className="orange-period">.</span></h1>
+      <p className="intro">Cada curso, una nueva perspectiva. Mantén tus ideas y entregas en orden.</p></div>
+      <div className="module-hero-index"><span>02</span><small>APRENDER<br/>EN PROCESO</small></div>
+    </section>
+    <div className="courses-layout editorial-courses-layout">
+      <section className="panel course-form-panel editorial-form-panel">
+        <div className="panel-heading"><div><div className="editorial-label">01 — NUEVO REGISTRO</div><h2>Una nueva materia.</h2><p>Agrega un curso a tu espacio personal.</p></div><span className="focus-icon"><Plus size={18}/></span></div>
         <form className="course-form" onSubmit={createCourse}>
           <label htmlFor="course-name">Nombre de la materia</label>
           <input id="course-name" value={name} onChange={event => setName(event.target.value)} placeholder="Ej. Administración financiera" required maxLength={100}/>
           <label htmlFor="course-term">Cuatrimestre</label>
-          <select id="course-term" value={term} onChange={event => setTerm(event.target.value)}><option value="">Por asignar</option>{[1,2,3,4,5].map(value => <option key={value} value={value}>{["Primer","Segundo","Tercer","Cuarto","Quinto"][value-1]} cuatrimestre</option>)}</select>
+          <select id="course-term" value={term} onChange={event => setTerm(event.target.value)}><option value="">Por asignar</option>{[1,2,3,4,5].map(value => <option key={value} value={value}>{termNames[value]} cuatrimestre</option>)}</select>
           <label htmlFor="course-description">Descripción <span>(opcional)</span></label>
-          <textarea id="course-description" value={description} onChange={event => setDescription(event.target.value)} placeholder="Agrega una breve descripción" rows={3}/>
+          <textarea id="course-description" value={description} onChange={event => setDescription(event.target.value)} placeholder="¿Qué abordarás en esta materia?" rows={3}/>
           <label htmlFor="course-color">Color identificador</label>
           <div className="color-control"><input id="course-color" type="color" value={color} onChange={event => setColor(event.target.value)}/><span>{color.toUpperCase()}</span></div>
-          <button className="primary-button glass-button" type="submit" disabled={saving || !name.trim()}><Plus size={17}/>{saving ? "Guardando..." : "Guardar materia"}</button>
+          <button className="primary-button glass-button" type="submit" disabled={saving || !name.trim()}><Plus size={17}/>{saving ? "Guardando..." : "Guardar materia"}<ArrowUpRight size={15}/></button>
         </form>
-        {error && <p className="course-error" role="alert">{error}</p>}
       </section>
-      <section className="panel course-list-panel">
-        <div className="panel-heading"><div><h2>Tus materias</h2><p>{courses.length} {courses.length === 1 ? "materia registrada" : "materias registradas"}</p></div><span className="course-count">{courses.length.toString().padStart(2,"0")}</span></div>
-        {loading ? <div className="course-empty">Cargando tus materias...</div> : courses.length === 0 ? <div className="course-empty"><span className="empty-icon"><GraduationCap size={23}/></span><strong>Aún no tienes materias</strong><span>Agrega tu primera materia para comenzar a organizar tus actividades.</span></div> : <div className="course-list">{courses.map(course => <article className="course-item" key={course.id}><span className="course-swatch" style={{backgroundColor:course.color || "#27496D"}}/><div className="course-item-copy"><strong>{course.name}</strong><small>{course.description || "Sin descripción"} · {course.term ? ["","Primer","Segundo","Tercer","Cuarto","Quinto"][course.term] + " cuatrimestre" : "Sin cuatrimestre"}</small><select aria-label={"Cuatrimestre de "+course.name} value={course.term ?? ""} onChange={async event => { const value=event.target.value; const {error:updateError}=await getSupabaseClient().from("courses").update({term:value?Number(value):null}).eq("id",course.id); if(updateError){setError(updateError.message);return;} setCourses(current=>current.map(item=>item.id===course.id?{...item,term:value?Number(value):null}:item)); }}><option value="">Asignar cuatrimestre</option>{[1,2,3,4,5].map(value=><option key={value} value={value}>{["Primer","Segundo","Tercer","Cuarto","Quinto"][value-1]}</option>)}</select></div><button className="delete-course" type="button" onClick={() => void deleteCourse(course.id)} aria-label={`Eliminar ${course.name}`} title="Eliminar materia"><X size={16}/></button></article>)}</div>}
+      <section className="panel course-list-panel editorial-course-list">
+        <div className="panel-heading"><div><div className="editorial-label">02 — TU COLECCIÓN</div><h2>Espacio académico.</h2><p>{courses.length} {courses.length === 1 ? "materia registrada" : "materias registradas"}</p></div><span className="course-count">{courses.length.toString().padStart(2,"0")}</span></div>
+        {loading ? <div className="course-empty">Cargando tus materias...</div> : courses.length === 0 ? <div className="course-empty"><span className="empty-icon"><GraduationCap size={23}/></span><strong>Aún no tienes materias</strong><span>Agrega tu primera materia para comenzar a organizar tus actividades.</span></div> : <div className="editorial-course-grid">{courses.map((course,index) => <article className="editorial-course-card" key={course.id} style={{"--course-accent":course.color || "#A65F43"} as React.CSSProperties}>
+          <div className="editorial-course-card-top"><span className="course-edition">MATERIA / {String(index+1).padStart(2,"0")}</span><button className="delete-course" type="button" onClick={() => void deleteCourse(course.id)} aria-label={`Eliminar ${course.name}`} title="Eliminar materia"><X size={16}/></button></div>
+          <span className="editorial-course-symbol"><BookOpen size={20}/></span>
+          <h3>{course.name}</h3><p>{course.description || "Una nueva etapa de aprendizaje."}</p>
+          <div className="editorial-course-card-footer"><label htmlFor={`term-${course.id}`}>CUATRIMESTRE</label><select id={`term-${course.id}`} aria-label={"Cuatrimestre de "+course.name} value={course.term ?? ""} onChange={async event => { const value=event.target.value; const {error:updateError}=await getSupabaseClient().from("courses").update({term:value?Number(value):null}).eq("id",course.id); if(updateError){setError(updateError.message);return;} setCourses(current=>current.map(item=>item.id===course.id?{...item,term:value?Number(value):null}:item)); }}><option value="">Por asignar</option>{[1,2,3,4,5].map(value=><option key={value} value={value}>{termNames[value]}</option>)}</select></div>
+        </article>)}</div>}
       </section>
     </div>
+    {error && <p className="course-error" role="alert">{error}</p>}
+    <footer>AURENZA <span>·</span> ORGANIZA · PLANEA · LOGRA <span className="footer-right">Tu espacio, siempre contigo.</span></footer>
   </div>;
 }
