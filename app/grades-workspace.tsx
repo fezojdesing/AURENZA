@@ -59,9 +59,11 @@ export default function GradesWorkspace(){
     return {...course,items,weightTotal,complete,finalGrade,provisionalGrade};
   }),[courses,grades]);
   const terms=useMemo(()=>Array.from({length:5},(_,i)=>{
-    const term=i+1;const subjects=summaries.filter(s=>s.term===term);const completed=subjects.filter(s=>s.complete&&s.finalGrade!==null);
-    const allComplete=subjects.length>0&&completed.length===subjects.length;
-    return {term,subjects,average:allComplete?completed.reduce((s,c)=>s+(c.finalGrade??0),0)/subjects.length:null,allComplete};
+    const term=i+1;const subjects=summaries.filter(s=>s.term===term);
+    const withGrades=subjects.filter(s=>s.provisionalGrade!==null);
+    const allComplete=subjects.length>0&&subjects.every(s=>s.complete);
+    const average=withGrades.length?withGrades.reduce((s,c)=>s+(c.provisionalGrade??0),0)/withGrades.length:null;
+    return {term,subjects,average,allComplete,withGrades:withGrades.length};
   }),[summaries]);
   const gradedSubjects=summaries.filter(s=>s.provisionalGrade!==null);
   const completedTerms=terms.filter(t=>t.withGrades>0);
@@ -71,7 +73,7 @@ export default function GradesWorkspace(){
   return <div className="grades-workspace">
     <div className="welcome-row"><div><div className="eyebrow"><Award size={14}/> TU ESFUERZO TAMBIÉN CUENTA</div><h1>Calificaciones<span className="orange-period">.</span></h1><p className="intro">Controla las ponderaciones, el promedio de cada materia y tu avance en los cinco cuatrimestres.</p></div></div>
     <div className="grade-summary-grid">
-      <article className="stat-card"><div className="stat-top"><span>{completedTerms.length===5?"Promedio general final":"Promedio acumulado"}</span><span className="stat-icon navy-soft"><Award size={17}/></span></div><strong>{generalAverage===null?"—":generalAverage.toFixed(1)}</strong><small>{generalAverage===null?"Completa tu primer cuatrimestre":completedTerms.length===5?"Los cinco cuatrimestres · "+(generalAverage*10).toFixed(1)+"/10":"Provisional · promedio de "+completedTerms.length+" de 5 cuatrimestres completos"}</small></article>
+      <article className="stat-card"><div className="stat-top"><span>{completedTerms.length===5&&terms.every(t=>t.allComplete)?"Promedio general final":"Promedio provisional"}</span><span className="stat-icon navy-soft"><Award size={17}/></span></div><strong>{generalAverage===null?"—":generalAverage.toFixed(1)}</strong><small>{generalAverage===null?"Completa tu primer cuatrimestre":completedTerms.length===5?"Los cinco cuatrimestres · "+(generalAverage*10).toFixed(1)+"/10":"Provisional · promedio de "+completedTerms.length+" de 5 cuatrimestres completos"}</small></article>
       <article className="stat-card"><div className="stat-top"><span>Evaluaciones</span><span className="stat-icon orange-soft"><Pencil size={17}/></span></div><strong>{String(grades.length).padStart(2,"0")}</strong><small>Registros guardados</small></article>
       <article className="stat-card"><div className="stat-top"><span>Materias asignadas</span><span className="stat-icon blue-soft"><GraduationCap size={17}/></span></div><strong>{summaries.filter(s=>s.term!==null).length}</strong><small>{unassigned?unassigned+" sin cuatrimestre":"De "+courses.length+" materias"}</small></article>
     </div>
