@@ -417,3 +417,9 @@ footer span{color:#A65F43}
   .editorial-panel,.editorial-focus-panel{padding:18px 16px}.quick-grid{grid-template-columns:1fr}.quick-card{min-height:66px}
   .privacy-indicator{border:0;background:transparent}.signout-button{font-size:9px;padding:7px 8px}
 }
+
+
+/* Accessible password recovery action */
+.auth-forgot{display:block;width:100%;margin:13px 0 0;padding:5px;border:0;background:transparent;color:#8B503B;font:500 12px 'DM Sans',sans-serif;text-align:center;cursor:pointer}
+.auth-forgot:hover{text-decoration:underline;color:#783E2F}
+.auth-forgot:focus-visible,.auth-switch button:focus-visible{outline:2px solid #A65F43;outline-offset:3px;border-radius:3px}
