@@ -43,7 +43,7 @@ export default function DashboardWorkspace({onNavigate}:Props){
     <section className="editorial-hero">
       <div className="editorial-hero-copy">
         <div className="eyebrow"><Sparkles size={14}/> TU ESPACIO, A TU RITMO</div>
-        <h1>{greeting},<br/><span className="welcome-line">qué bueno tenerte</span><br/><em>de vuelta.</em></h1>
+        <h1><span className="greeting-line">{greeting},</span><span className="welcome-line">qué bueno tenerte</span><em>de vuelta.</em></h1>
         <p>Este espacio es tuyo. Respira, organiza tus ideas y sigue construyendo todo eso que tienes en mente.</p>
         <button className="primary-button hero-cta" onClick={()=>onNavigate("Mis tareas")}><Plus size={17}/> Nueva actividad <ArrowUpRight size={15}/></button>
       </div>
