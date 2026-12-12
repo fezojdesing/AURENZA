@@ -51,7 +51,10 @@ export default function ICloudConnectPanel() {
     if (!window.confirm("¿Desconectar iCloud de AURENZA? Tus eventos de iCloud no se eliminarán.")) return;
     setBusy(true); setError(""); setNotice("");
     try {
-      const { error: deleteError } = await getSupabaseClient().from("icloud_calendar_connections").delete().neq("user_id", "00000000-0000-0000-0000-000000000000");
+      const supabase = getSupabaseClient();
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) throw new Error("Tu sesión expiró.");
+      const { error: deleteError } = await supabase.from("icloud_calendar_connections").delete().eq("user_id", user.id);
       if (deleteError) throw deleteError;
       setConnection(null); setAppleId(""); setNotice("iCloud se desconectó. Los eventos de Apple permanecen intactos.");
     } catch (caught) {
