@@ -764,3 +764,17 @@ h1,h2,h3,
  .tasks-workspace .task-filters{gap:5px}
  .tasks-workspace .task-filter{font-size:9px;padding:0 9px}
 }
+
+
+/* Mis materias · edición inline */
+.course-card-actions{display:flex;align-items:center;gap:6px}
+.editorial-course-card .edit-course{color:#8B503B;background:#F8F1EB;border-color:#EAD8CC}
+.course-edit-form{display:grid;gap:8px;margin:10px 0 12px}
+.course-edit-form input:not([type=color]),.course-edit-form textarea{width:100%;min-width:0;border:1px solid #E4DCD2;border-radius:12px;background:#FBFAF7;padding:10px 11px;font:inherit;font-size:11px;color:#292B2D;outline:none;resize:vertical}
+.course-edit-form input:focus,.course-edit-form textarea:focus{border-color:#B77A5F;box-shadow:0 0 0 3px #A65F4314}
+.course-edit-color{display:flex;align-items:center;gap:8px;color:#8A8278;font-size:9px}
+.course-edit-color input{width:29px;height:27px;border:0;background:transparent;padding:0;border-radius:7px;overflow:hidden}
+.course-edit-actions{display:flex;gap:7px;flex-wrap:wrap}
+.course-edit-actions button{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #A65F43;border-radius:999px;background:#A65F43;color:#fff;padding:8px 12px;font-size:9px;font-weight:700}
+.course-edit-actions button:disabled{opacity:.55;cursor:wait}
+.course-edit-actions button.course-edit-cancel{background:#FBFAF7;border-color:#E3DCD2;color:#746D64}
