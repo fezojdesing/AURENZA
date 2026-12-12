@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent, type CSSProperties } from "react";
-import { GraduationCap, Plus, X, ArrowUpRight, BookOpen, Layers3 } from "lucide-react";
+import { GraduationCap, Plus, X, ArrowUpRight, BookOpen, Pencil, Check, RotateCcw } from "lucide-react";
 import { getSupabaseClient } from "../lib/supabase";
 
 type Course = { id: string; name: string; description: string | null; color: string | null; term: number | null };
@@ -15,6 +15,11 @@ export default function CoursesWorkspace() {
   const [description, setDescription] = useState("");
   const [color, setColor] = useState("#A65F43");
   const [term, setTerm] = useState("");
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editName, setEditName] = useState("");
+  const [editDescription, setEditDescription] = useState("");
+  const [editColor, setEditColor] = useState("#A65F43");
+  const [updating, setUpdating] = useState(false);
 
   async function loadCourses() {
     setLoading(true); setError("");
@@ -54,6 +59,23 @@ export default function CoursesWorkspace() {
     } finally { setSaving(false); }
   }
 
+  function beginEdit(course: Course) {
+    setEditingId(course.id); setEditName(course.name); setEditDescription(course.description ?? ""); setEditColor(course.color || "#A65F43"); setError("");
+  }
+
+  async function saveCourseEdit(id: string) {
+    if (!editName.trim()) { setError("Escribe el nombre de la materia."); return; }
+    setUpdating(true); setError("");
+    try {
+      const { error: updateError } = await getSupabaseClient().from("courses").update({ name: editName.trim(), description: editDescription.trim() || null, color: editColor }).eq("id", id);
+      if (updateError) throw updateError;
+      setCourses(current => current.map(course => course.id === id ? { ...course, name: editName.trim(), description: editDescription.trim() || null, color: editColor } : course));
+      setEditingId(null);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "No pudimos actualizar la materia.");
+    } finally { setUpdating(false); }
+  }
+
   async function deleteCourse(id: string) {
     if (!window.confirm("¿Eliminar esta materia? Las actividades y calificaciones vinculadas se conservarán, pero quedarán sin materia asignada.")) return;
     try {
@@ -91,9 +113,9 @@ export default function CoursesWorkspace() {
       <section className="panel course-list-panel editorial-course-list">
         <div className="panel-heading"><div><div className="editorial-label">02 — TU COLECCIÓN</div><h2>Espacio académico.</h2><p>{courses.length} {courses.length === 1 ? "materia registrada" : "materias registradas"}</p></div><span className="course-count">{courses.length.toString().padStart(2,"0")}</span></div>
         {loading ? <div className="course-empty">Cargando tus materias...</div> : courses.length === 0 ? <div className="course-empty"><span className="empty-icon"><GraduationCap size={23}/></span><strong>Aún no tienes materias</strong><span>Agrega tu primera materia para comenzar a organizar tus actividades.</span></div> : <div className="editorial-course-grid">{courses.map((course,index) => <article className="editorial-course-card" key={course.id} style={{"--course-accent":course.color || "#A65F43"} as CSSProperties}>
-          <div className="editorial-course-card-top"><span className="course-edition">MATERIA / {String(index+1).padStart(2,"0")}</span><button className="delete-course" type="button" onClick={() => void deleteCourse(course.id)} aria-label={`Eliminar ${course.name}`} title="Eliminar materia"><X size={16}/></button></div>
+          <div className="editorial-course-card-top"><span className="course-edition">MATERIA / {String(index+1).padStart(2,"0")}</span><div className="course-card-actions">{editingId !== course.id && <button className="delete-course edit-course" type="button" onClick={() => beginEdit(course)} aria-label={`Editar ${course.name}`} title="Editar materia"><Pencil size={14}/></button>}<button className="delete-course" type="button" onClick={() => void deleteCourse(course.id)} aria-label={`Eliminar ${course.name}`} title="Eliminar materia"><X size={16}/></button></div></div>
           <span className="editorial-course-symbol"><BookOpen size={20}/></span>
-          <h3>{course.name}</h3><p>{course.description || "Una nueva etapa de aprendizaje."}</p>
+          {editingId === course.id ? <div className="course-edit-form"><input aria-label="Nombre de la materia" value={editName} onChange={event=>setEditName(event.target.value)} maxLength={100}/><textarea aria-label="Descripción de la materia" value={editDescription} onChange={event=>setEditDescription(event.target.value)} rows={2} placeholder="Descripción breve"/><div className="course-edit-color"><input aria-label="Color identificador" type="color" value={editColor} onChange={event=>setEditColor(event.target.value)}/><span>Color identificador</span></div><div className="course-edit-actions"><button type="button" onClick={()=>void saveCourseEdit(course.id)} disabled={updating || !editName.trim()}><Check size={14}/>{updating ? "Guardando..." : "Guardar"}</button><button type="button" className="course-edit-cancel" onClick={()=>setEditingId(null)} disabled={updating}><RotateCcw size={13}/>Cancelar</button></div></div> : <><h3>{course.name}</h3><p>{course.description || "Una nueva etapa de aprendizaje."}</p></>}
           <div className="editorial-course-card-footer"><label htmlFor={`term-${course.id}`}>CUATRIMESTRE</label><select id={`term-${course.id}`} aria-label={"Cuatrimestre de "+course.name} value={course.term ?? ""} onChange={async event => { const value=event.target.value; const {error:updateError}=await getSupabaseClient().from("courses").update({term:value?Number(value):null}).eq("id",course.id); if(updateError){setError(updateError.message);return;} setCourses(current=>current.map(item=>item.id===course.id?{...item,term:value?Number(value):null}:item)); }}><option value="">Por asignar</option>{[1,2,3,4,5].map(value=><option key={value} value={value}>{termNames[value]}</option>)}</select></div>
         </article>)}</div>}
       </section>
