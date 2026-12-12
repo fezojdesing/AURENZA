@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { CalendarDays, CheckCircle2, ClipboardList, GraduationCap, NotebookPen, Plus, Sparkles, Target } from "lucide-react";
+import { CalendarDays, CheckCircle2, ClipboardList, GraduationCap, NotebookPen, Plus, Sparkles, Target, ArrowUpRight } from "lucide-react";
 import { getSupabaseClient } from "../lib/supabase";
 
 type Activity={id:string;title:string;course_id:string|null;due_date:string|null;status:string|null};
@@ -39,24 +39,38 @@ export default function DashboardWorkspace({onNavigate}:Props){
   const nextActivities=useMemo(()=>pending.slice(0,4),[activities]);
   const greeting=useMemo(()=>{const hour=new Date().getHours();return hour<12?"Buenos días":hour<19?"Buenas tardes":"Buenas noches";},[]);
   return <div className="dashboard-workspace">
-    <div className="welcome-row"><div><div className="eyebrow"><Sparkles size={14}/> TU ESPACIO, A TU RITMO</div><h1>{greeting}<span className="orange-period">.</span></h1><p className="intro">Un lugar para organizar tus ideas y avanzar con claridad.</p></div><button className="primary-button" onClick={()=>onNavigate("Mis tareas")}><Plus size={18}/> Nueva actividad</button></div>
-    <div className="section-heading"><div><h2>Tu resumen</h2><p>Una mirada real a lo que tienes en marcha.</p></div><button className="text-button" onClick={()=>onNavigate("Mis tareas")}>Ver actividades <span>›</span></button></div>
+    <div className="editorial-kicker"><span>CUADERNO DIGITAL / ESPACIO PERSONAL</span><span>VOL. 01 — AURENZA</span></div>
+    <section className="editorial-hero">
+      <div className="editorial-hero-copy">
+        <div className="eyebrow"><Sparkles size={14}/> TU ESPACIO, A TU RITMO</div>
+        <h1>{greeting},<br/>demos forma a tus <em>ideas.</em></h1>
+        <p>Un espacio para pensar con claridad, organizar lo importante y avanzar a tu propio ritmo.</p>
+        <button className="primary-button hero-cta" onClick={()=>onNavigate("Mis tareas")}><Plus size={17}/> Nueva actividad <ArrowUpRight size={15}/></button>
+      </div>
+      <div className="editorial-hero-image" role="img" aria-label="Fotografía editorial de montañas y paisaje">
+        <span className="hero-image-index">01</span>
+        <div className="hero-image-caption"><span>PAUSA / PERSPECTIVA</span><span>UN DÍA A LA VEZ</span></div>
+      </div>
+      <span className="hero-side-note">ORGANIZA · PLANEA · LOGRA</span>
+    </section>
+
+    <div className="section-heading editorial-section-heading"><div><div className="editorial-label">01 — VISTA GENERAL</div><h2>Tu resumen.</h2><p>Una mirada honesta a lo que tienes en marcha.</p></div><button className="text-button" onClick={()=>onNavigate("Mis tareas")}>Ver actividades <span>↗</span></button></div>
     <div className="stats-grid">
-      <article className="stat-card"><div className="stat-top"><span>Actividades pendientes</span><span className="stat-icon navy-soft"><ClipboardList size={18}/></span></div><strong>{loading?"—":String(pending.length).padStart(2,"0")}</strong><small>En todas tus materias</small></article>
-      <article className="stat-card"><div className="stat-top"><span>Próximas entregas</span><span className="stat-icon orange-soft"><CalendarDays size={18}/></span></div><strong>{loading?"—":String(nextSeven.length).padStart(2,"0")}</strong><small>Durante los próximos 7 días</small></article>
-      <article className="stat-card"><div className="stat-top"><span>Actividades completadas</span><span className="stat-icon blue-soft"><Target size={18}/></span></div><strong>{loading?"—":progress+"%"}</strong><div className="progress-track"><span style={{width:progress+"%"}}/></div></article>
+      <article className="stat-card editorial-stat"><div className="stat-top"><span>Actividades pendientes</span><span className="stat-icon navy-soft"><ClipboardList size={18}/></span></div><strong>{loading?"—":String(pending.length).padStart(2,"0")}</strong><small>En todas tus materias</small><span className="stat-index">A / 01</span></article>
+      <article className="stat-card editorial-stat stat-featured"><div className="stat-top"><span>Próximas entregas</span><span className="stat-icon orange-soft"><CalendarDays size={18}/></span></div><strong>{loading?"—":String(nextSeven.length).padStart(2,"0")}</strong><small>Durante los próximos 7 días</small><span className="stat-index">B / 02</span></article>
+      <article className="stat-card editorial-stat"><div className="stat-top"><span>Actividades completadas</span><span className="stat-icon blue-soft"><Target size={18}/></span></div><strong>{loading?"—":progress+"%"}</strong><div className="progress-track"><span style={{width:progress+"%"}}/></div><span className="stat-index">C / 03</span></article>
     </div>
     <div className="dashboard-grid">
-      <section className="panel tasks-panel"><div className="panel-heading"><div><h2>Próximas actividades</h2><p>Lo que requiere tu atención.</p></div><span className="focus-icon"><CalendarDays size={17}/></span></div>
+      <section className="panel editorial-panel tasks-panel"><div className="panel-heading"><div><div className="editorial-label">02 — EN SEGUIMIENTO</div><h2>Próximas actividades</h2><p>Lo que merece tu atención.</p></div><span className="focus-icon"><CalendarDays size={17}/></span></div>
         {loading?<div className="course-empty">Cargando tu resumen...</div>:nextActivities.length===0?<div className="course-empty compact-empty"><span className="empty-icon"><CheckCircle2 size={21}/></span><strong>Todo al día por ahora</strong><span>Cuando registres nuevas entregas, aparecerán aquí.</span></div>:<div className="task-list">{nextActivities.map((task,index)=>{const course=courses.find(item=>item.id===task.course_id);const due=task.due_date?new Date(task.due_date):null;return <article className="task-row" key={task.id}><div className={"date-tile date-"+(index%3)}><strong>{due?new Intl.DateTimeFormat("es-MX",{day:"2-digit"}).format(due):"—"}</strong><small>{due?new Intl.DateTimeFormat("es-MX",{month:"short"}).format(due):"Sin fecha"}</small></div><div className="task-info"><strong>{task.title}</strong><small>{course?.name??"Sin materia asignada"}</small></div><span className={"status status-"+(task.status==="in_progress"?1:2)}>{task.status==="in_progress"?"En progreso":"Pendiente"}</span></article>;})}</div>}
-        <button className="panel-link" onClick={()=>onNavigate("Mis tareas")}>Ver todas las actividades <span>›</span></button>
+        <button className="panel-link" onClick={()=>onNavigate("Mis tareas")}>Ver todas las actividades <span>↗</span></button>
       </section>
-      <section className="panel calendar-panel"><div className="panel-heading"><div><h2>Tu espacio académico</h2><p>Una vista de tu organización.</p></div><span className="focus-icon"><Sparkles size={17}/></span></div><div className="focus-number">{String(courses.length).padStart(2,"0")} <span>materias registradas</span></div><div className="progress-track large"><span style={{width:progress+"%"}}/></div><div className="focus-note"><span className="note-dot"/>{completed} actividades completadas de {activities.length}</div><div className="focus-footer"><GraduationCap size={17}/><span>Organiza tus cursos y avanza a tu propio ritmo.</span></div></section>
+      <section className="panel editorial-focus-panel"><div className="panel-heading"><div><div className="editorial-label">03 — TU PROGRESO</div><h2>Tu espacio académico</h2><p>Una vista de tu organización.</p></div><span className="focus-icon"><Sparkles size={17}/></span></div><div className="focus-number">{String(courses.length).padStart(2,"0")} <span>materias registradas</span></div><div className="progress-track large"><span style={{width:progress+"%"}}/></div><div className="focus-note"><span className="note-dot"/>{completed} actividades completadas de {activities.length}</div><div className="focus-footer"><GraduationCap size={17}/><span>Organiza tus cursos y avanza a tu propio ritmo.</span></div><span className="focus-watermark">A</span></section>
     </div>
-    <section className="quick-section"><div className="section-heading"><div><h2>Accesos rápidos</h2><p>Lo que necesitas, a un paso.</p></div></div><div className="quick-grid">
-      <button className="quick-card" onClick={()=>onNavigate("Mis materias")}><span className="quick-icon navy-soft"><GraduationCap size={19}/></span><strong>Mis materias</strong><small>{courses.length} cursos</small><span>›</span></button>
-      <button className="quick-card" onClick={()=>onNavigate("Calendario")}><span className="quick-icon orange-soft"><CalendarDays size={19}/></span><strong>Calendario</strong><small>Organiza tus fechas</small><span>›</span></button>
-      <button className="quick-card" onClick={()=>onNavigate("Apuntes")}><span className="quick-icon blue-soft"><NotebookPen size={19}/></span><strong>Mis apuntes</strong><small>Guarda tus ideas</small><span>›</span></button>
+    <section className="quick-section editorial-quick-section"><div className="section-heading editorial-section-heading"><div><div className="editorial-label">04 — ACCESOS DIRECTOS</div><h2>Continúa por aquí.</h2><p>Tus espacios de trabajo, siempre a mano.</p></div></div><div className="quick-grid">
+      <button className="quick-card" onClick={()=>onNavigate("Mis materias")}><span className="quick-icon navy-soft"><GraduationCap size={19}/></span><strong>Mis materias</strong><small>{courses.length} cursos</small><ArrowUpRight size={17}/></button>
+      <button className="quick-card" onClick={()=>onNavigate("Calendario")}><span className="quick-icon orange-soft"><CalendarDays size={19}/></span><strong>Calendario</strong><small>Organiza tus fechas</small><ArrowUpRight size={17}/></button>
+      <button className="quick-card" onClick={()=>onNavigate("Apuntes")}><span className="quick-icon blue-soft"><NotebookPen size={19}/></span><strong>Mis apuntes</strong><small>Guarda tus ideas</small><ArrowUpRight size={17}/></button>
     </div></section>
     {error&&<p className="course-error" role="alert">{error}</p>}
     <footer>AURENZA <span>·</span> ORGANIZA · PLANEA · LOGRA <span className="footer-right">Tu espacio, siempre contigo.</span></footer>
