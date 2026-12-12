@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent, type CSSProperties } from "react";
 import { GraduationCap, Plus, X, ArrowUpRight, BookOpen, Layers3 } from "lucide-react";
 import { getSupabaseClient } from "../lib/supabase";
 
@@ -90,7 +90,7 @@ export default function CoursesWorkspace() {
       </section>
       <section className="panel course-list-panel editorial-course-list">
         <div className="panel-heading"><div><div className="editorial-label">02 — TU COLECCIÓN</div><h2>Espacio académico.</h2><p>{courses.length} {courses.length === 1 ? "materia registrada" : "materias registradas"}</p></div><span className="course-count">{courses.length.toString().padStart(2,"0")}</span></div>
-        {loading ? <div className="course-empty">Cargando tus materias...</div> : courses.length === 0 ? <div className="course-empty"><span className="empty-icon"><GraduationCap size={23}/></span><strong>Aún no tienes materias</strong><span>Agrega tu primera materia para comenzar a organizar tus actividades.</span></div> : <div className="editorial-course-grid">{courses.map((course,index) => <article className="editorial-course-card" key={course.id} style={{"--course-accent":course.color || "#A65F43"} as React.CSSProperties}>
+        {loading ? <div className="course-empty">Cargando tus materias...</div> : courses.length === 0 ? <div className="course-empty"><span className="empty-icon"><GraduationCap size={23}/></span><strong>Aún no tienes materias</strong><span>Agrega tu primera materia para comenzar a organizar tus actividades.</span></div> : <div className="editorial-course-grid">{courses.map((course,index) => <article className="editorial-course-card" key={course.id} style={{"--course-accent":course.color || "#A65F43"} as CSSProperties}>
           <div className="editorial-course-card-top"><span className="course-edition">MATERIA / {String(index+1).padStart(2,"0")}</span><button className="delete-course" type="button" onClick={() => void deleteCourse(course.id)} aria-label={`Eliminar ${course.name}`} title="Eliminar materia"><X size={16}/></button></div>
           <span className="editorial-course-symbol"><BookOpen size={20}/></span>
           <h3>{course.name}</h3><p>{course.description || "Una nueva etapa de aprendizaje."}</p>
