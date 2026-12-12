@@ -18,7 +18,7 @@ export function useAuth() {
 }
 
 function AuthScreen() {
-  const [mode, setMode] = useState<"signin" | "signup">("signup");
+  const [mode, setMode] = useState<"signin" | "signup" | "recovery">("signup");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -48,6 +48,12 @@ function AuthScreen() {
         } else {
           setNotice("¡Tu cuenta está lista! Bienvenido a AURENZA.");
         }
+      } else if (mode === "recovery") {
+        const { error: authError } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+          redirectTo: window.location.origin,
+        });
+        if (authError) throw authError;
+        setNotice("Si existe una cuenta con ese correo, recibirás un enlace para restablecer tu contraseña. Revisa también tu carpeta de correo no deseado.");
       } else {
         const { error: authError } = await supabase.auth.signInWithPassword({
           email: email.trim(),
@@ -70,11 +76,13 @@ function AuthScreen() {
           <span>AURENZA</span>
         </div>
         <div className="auth-eyebrow">TU ESPACIO, A TU RITMO</div>
-        <h1>{mode === "signup" ? "Comienza con claridad" : "Qué gusto tenerte de vuelta"}<span>.</span></h1>
+        <h1>{mode === "signup" ? "Comienza con claridad" : mode === "recovery" ? "Recupera tu acceso" : "Qué gusto tenerte de vuelta"}<span>.</span></h1>
         <p className="auth-description">
           {mode === "signup"
             ? "Crea tu cuenta y organiza tus ideas, actividades y objetivos en un solo lugar."
-            : "Inicia sesión para continuar en tu espacio personal."}
+            : mode === "recovery"
+              ? "Te enviaremos un enlace seguro para que puedas crear una nueva contraseña."
+              : "Inicia sesión para continuar en tu espacio personal."}
         </p>
 
         <form className="auth-form" onSubmit={handleSubmit}>
@@ -88,28 +96,33 @@ function AuthScreen() {
             onChange={(event) => setEmail(event.target.value)}
             required
           />
-          <label htmlFor="aurenza-password">Contraseña</label>
-          <input
-            id="aurenza-password"
-            type="password"
-            autoComplete={mode === "signup" ? "new-password" : "current-password"}
-            placeholder="Mínimo 6 caracteres"
-            minLength={6}
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            required
-          />
+          {mode !== "recovery" && <>
+            <label htmlFor="aurenza-password">Contraseña</label>
+            <input
+              id="aurenza-password"
+              type="password"
+              autoComplete={mode === "signup" ? "new-password" : "current-password"}
+              placeholder="Mínimo 6 caracteres"
+              minLength={6}
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              required
+            />
+          </>}
           {error && <p className="auth-message auth-error" role="alert">{error}</p>}
           {notice && <p className="auth-message auth-notice" role="status">{notice}</p>}
           <button className="auth-submit" type="submit" disabled={busy}>
-            {busy ? "Un momento..." : mode === "signup" ? "Crear mi cuenta" : "Iniciar sesión"}
+            {busy ? "Un momento..." : mode === "signup" ? "Crear mi cuenta" : mode === "recovery" ? "Enviar enlace de recuperación" : "Iniciar sesión"}
           </button>
         </form>
 
+        {mode === "signin" && <button className="auth-forgot" type="button" onClick={() => { setMode("recovery"); setError(""); setNotice(""); }}>
+          ¿Olvidaste tu contraseña?
+        </button>}
         <div className="auth-switch">
-          {mode === "signup" ? "¿Ya tienes una cuenta?" : "¿Todavía no tienes cuenta?"}
-          <button type="button" onClick={() => { setMode(mode === "signup" ? "signin" : "signup"); setError(""); setNotice(""); }}>
-            {mode === "signup" ? "Inicia sesión" : "Crear cuenta"}
+          {mode === "recovery" ? "¿Ya recuerdas tu contraseña?" : mode === "signup" ? "¿Ya tienes una cuenta?" : "¿Todavía no tienes cuenta?"}
+          <button type="button" onClick={() => { setMode(mode === "signup" ? "signin" : mode === "signin" ? "signup" : "signin"); setError(""); setNotice(""); }}>
+            {mode === "signup" ? "Inicia sesión" : mode === "recovery" ? "Volver a iniciar sesión" : "Crear cuenta"}
           </button>
         </div>
         <div className="auth-footnote">ORGANIZA <span>·</span> PLANEA <span>·</span> LOGRA</div>
