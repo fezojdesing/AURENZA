@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { CalendarDays, ChevronLeft, ChevronRight, Clock } from "lucide-react";
+import { CalendarDays, ChevronLeft, ChevronRight, Clock, Download } from "lucide-react";
 import { getSupabaseClient } from "../lib/supabase";
 
 type Activity={id:string;title:string;course_id:string|null;due_date:string|null;status:string|null};
@@ -61,6 +61,23 @@ export default function CalendarWorkspace(){
     return new Intl.DateTimeFormat("es-MX",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date(year,monthNum-1,day));
   },[selectedDate]);
 
+  function exportToICloud(){
+    const dated=activities.filter(item=>item.due_date);
+    if(!dated.length){setError("Aún no hay entregas con fecha para exportar.");return;}
+    const escapeICS=(value:string)=>value.replace(/\\\\/g,"\\\\\\\\").replace(/\\n/g,"\\\\n").replace(/,/g,"\\\\,").replace(/;/g,"\\\\;");
+    const stamp=(value:string)=>new Date(value).toISOString().replace(/[-:]/g,"").replace(/\\.\\d{3}/," ").trim();
+    const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//AURENZA//Academic Calendar//ES","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
+    dated.forEach(item=>{
+      const start=new Date(item.due_date as string);const end=new Date(start.getTime()+60*60*1000);
+      const course=courses.find(entry=>entry.id===item.course_id);
+      lines.push("BEGIN:VEVENT","UID:"+item.id+"@aurenza.app","DTSTAMP:"+stamp(new Date().toISOString()),"DTSTART:"+stamp(start.toISOString()),"DTEND:"+stamp(end.toISOString()),"SUMMARY:"+escapeICS(item.title),"DESCRIPTION:"+escapeICS((course?.name?course.name+" · ":"")+"Estado: "+(item.status??"pending")),"END:VEVENT");
+    });
+    lines.push("END:VCALENDAR");
+    const blob=new Blob([lines.join("\\r\\n")],{type:"text/calendar;charset=utf-8"});
+    const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download="AURENZA-entregas.ics";document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+    setError("");
+  }
+
   function moveMonth(amount:number){
     const next=new Date(month.getFullYear(),month.getMonth()+amount,1);
     const selectedDay=Number(selectedDate.split("-")[2]??1);
@@ -70,7 +87,7 @@ export default function CalendarWorkspace(){
   }
 
   return <div className="calendar-workspace">
-    <div className="welcome-row"><div><div className="eyebrow"><CalendarDays size={14}/> TUS FECHAS, EN PERSPECTIVA</div><h1>Calendario<span className="orange-period">.</span></h1><p className="intro">Visualiza tus entregas y organiza mejor tu tiempo.</p></div></div>
+    <div className="welcome-row"><div><div className="eyebrow"><CalendarDays size={14}/> TUS FECHAS, EN PERSPECTIVA</div><h1>Calendario<span className="orange-period">.</span></h1><p className="intro">Visualiza tus entregas y organiza mejor tu tiempo.</p></div><button type="button" className="calendar-export-button" onClick={exportToICloud}><Download size={15}/> Exportar a iCloud (.ics)</button></div>
     <div className="calendar-layout">
       <section className="panel calendar-month-panel">
         <div className="calendar-month-header"><div><h2>{monthNames[month.getMonth()]} <span>{month.getFullYear()}</span></h2><p>Selecciona un día para ver tus entregas.</p></div><div className="calendar-nav"><button onClick={()=>moveMonth(-1)} aria-label="Mes anterior"><ChevronLeft size={17}/></button><button onClick={()=>moveMonth(1)} aria-label="Mes siguiente"><ChevronRight size={17}/></button></div></div>
@@ -98,6 +115,7 @@ export default function CalendarWorkspace(){
         <div className="agenda-footer"><span>{activities.length} entregas con fecha</span><button className="text-button" onClick={()=>setSelectedDate(keyForDate(new Date()))}>Ir a hoy</button></div>
       </section>
     </div>
+    <p className="calendar-sync-note">Puedes importar el archivo .ics en Calendario de Apple. Esta exportación es puntual; la sincronización automática bidireccional con iCloud requiere una conexión segura adicional.</p>
     {error&&<p className="course-error" role="alert">{error}</p>}
   </div>;
 }
