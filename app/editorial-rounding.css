@@ -46,3 +46,41 @@
   .editorial-panel,.editorial-focus-panel{border-radius:19px;padding:19px 17px}
   .hero-cta{border-radius:14px!important}
 }
+
+
+/* AURENZA · Editorial Cinema / academic collection */
+.editorial-kicker{display:flex;justify-content:space-between;gap:14px;padding-bottom:12px;margin-bottom:24px;border-bottom:1px solid #D9D4CC;color:#89847D;font-size:9px;letter-spacing:1.6px;font-weight:700}
+.module-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin:0 0 34px;padding:28px 30px;background:#E9E4DC;border:1px solid #E0D9CF;border-radius:25px;position:relative;overflow:hidden}
+.module-hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #A65F4326;border-radius:50%;right:80px;top:-145px;box-shadow:0 0 0 25px #A65F4308,0 0 0 52px #A65F4306;pointer-events:none}
+.module-hero h1{font-size:clamp(36px,4vw,54px);line-height:1.02;letter-spacing:-2px;color:#202326}
+.module-hero .intro{max-width:520px;line-height:1.7;color:#77736D}
+.module-hero-index{display:flex;align-items:flex-end;gap:14px;position:relative;z-index:1;color:#A65F43}
+.module-hero-index span{font-family:"Space Grotesk",sans-serif;font-size:clamp(52px,7vw,86px);line-height:.8;letter-spacing:-5px}
+.module-hero-index small{font-size:8px;line-height:1.5;letter-spacing:1.5px;color:#77736D;font-weight:700}
+.editorial-courses-layout{grid-template-columns:minmax(270px,.78fr) minmax(0,1.22fr);gap:18px}
+.editorial-form-panel,.editorial-course-list{border-radius:22px;padding:25px;background:#FBFAF7;border-color:#E6E0D7;box-shadow:0 12px 32px #2a251d08}
+.editorial-form-panel .panel-heading h2,.editorial-course-list .panel-heading h2{font-size:19px;letter-spacing:-.5px;color:#25282A;margin-top:5px}
+.editorial-label{font-size:8px;letter-spacing:1.7px;color:#A65F43;font-weight:700}
+.editorial-form-panel .course-form{gap:10px}
+.editorial-form-panel .course-form label{font-size:10px;letter-spacing:.2px;color:#5F5C57}
+.editorial-form-panel .course-form input:not([type=color]),.editorial-form-panel .course-form textarea,.editorial-form-panel .course-form select{border:1px solid #E5E0D8;background:#F6F4EF;border-radius:14px;padding:13px 14px;color:#292B2D;min-height:45px}
+.editorial-form-panel .course-form input:focus,.editorial-form-panel .course-form textarea:focus,.editorial-form-panel .course-form select:focus{border-color:#B77A5F;box-shadow:0 0 0 3px #A65F4314}
+.editorial-form-panel .color-control input{border-radius:10px;width:42px;height:38px}
+.editorial-form-panel .primary-button{background:#A65F43;color:#fff;border:1px solid #A65F43;box-shadow:0 7px 16px #A65F4324;border-radius:14px!important}
+.editorial-form-panel .primary-button:hover{background:#874A35;color:#fff}
+.editorial-course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:19px}
+.editorial-course-card{--course-accent:#A65F43;min-width:0;position:relative;display:flex;flex-direction:column;min-height:220px;padding:17px 17px 14px;background:#F2EFE9;border:1px solid #E5DED4;border-radius:18px;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+.editorial-course-card:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--course-accent)}
+.editorial-course-card:hover{transform:translateY(-3px);box-shadow:0 12px 25px #28221b10}
+.editorial-course-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.course-edition{font-size:8px;letter-spacing:1.3px;color:#918A80;font-weight:700}
+.editorial-course-card .delete-course{width:29px;height:29px;border-radius:50%;background:#FFFFFF9C;border-color:#E5DED4}
+.editorial-course-symbol{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--course-accent) 13%,white);color:var(--course-accent);margin-top:13px}
+.editorial-course-card h3{font-family:"Space Grotesk",sans-serif;font-size:17px;line-height:1.25;letter-spacing:-.45px;color:#25282A;margin:12px 0 6px;overflow-wrap:anywhere}
+.editorial-course-card>p{font-size:10px;line-height:1.55;color:#827D75;min-height:31px}
+.editorial-course-card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:14px;border-top:1px solid #E1DBD1}
+.editorial-course-card-footer label{font-size:7px;letter-spacing:1.2px;color:#938B81;font-weight:700}
+.editorial-course-card-footer select{max-width:120px;min-width:0;border:1px solid #E2DAD0;border-radius:999px;background:#FBFAF7;padding:6px 9px;color:#6B6259;font-size:9px;outline:none}
+.editorial-course-card-footer select:focus{border-color:#B77A5F}
+@media(max-width:900px){.editorial-courses-layout{grid-template-columns:1fr}.editorial-course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.editorial-kicker{font-size:7px;letter-spacing:1px;margin-bottom:17px}.module-hero{padding:23px 20px;border-radius:21px;min-height:160px}.module-hero-index{gap:8px}.module-hero-index span{font-size:54px}.module-hero-index small{font-size:7px}.module-hero h1{font-size:36px}.editorial-form-panel,.editorial-course-list{padding:19px 17px;border-radius:19px}.editorial-course-grid{grid-template-columns:1fr}.editorial-course-card{min-height:195px}.editorial-course-card h3{font-size:18px}}
