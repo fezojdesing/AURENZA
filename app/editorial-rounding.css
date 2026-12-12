@@ -459,3 +459,65 @@ h1,h2,h3,
   .editorial-hero h1 em{font-size:1.1em;margin-top:0}
   .editorial-hero-copy>p{margin-top:19px}
 }
+
+
+/* AURENZA · Quiet navigation: reveal only the hovered label */
+@media(min-width:721px){
+  .sidebar{
+    width:86px!important;
+    padding-left:14px!important;
+    padding-right:14px!important;
+    overflow:visible!important;
+    transition:box-shadow .25s ease!important;
+  }
+  .sidebar:hover,.sidebar:focus-within{
+    width:86px!important;
+    padding-left:14px!important;
+    padding-right:14px!important;
+    box-shadow:8px 0 35px #1717170A!important;
+  }
+  .brand{justify-content:center!important;padding-left:0!important;padding-right:0!important}
+  .brand-name,.workspace-label,.profile-details{display:none!important}
+  .nav-list,.sidebar:hover .nav-list,.sidebar:focus-within .nav-list{
+    margin-top:28px!important;
+    gap:12px!important;
+  }
+  .nav-item,.sidebar:hover .nav-item,.sidebar:focus-within .nav-item{
+    position:relative!important;
+    width:54px!important;height:54px!important;min-height:54px!important;
+    margin:0 auto!important;padding:0!important;
+    display:flex!important;justify-content:center!important;align-items:center!important;
+    border-radius:50%!important;transform:none!important;overflow:visible!important;
+  }
+  .nav-item>span:not(.active-dot),
+  .sidebar:hover .nav-item>span:not(.active-dot),
+  .sidebar:focus-within .nav-item>span:not(.active-dot){
+    position:absolute!important;
+    left:calc(100% + 13px)!important;top:50%!important;
+    z-index:60!important;
+    width:max-content!important;max-width:0!important;
+    padding:0!important;margin:0!important;
+    overflow:hidden!important;opacity:0!important;
+    transform:translate(-5px,-50%)!important;
+    border-radius:11px!important;
+    background:#242628!important;color:#F7F1EA!important;
+    box-shadow:0 8px 24px #0003!important;
+    font-family:'DM Sans',sans-serif!important;font-size:12px!important;font-weight:500!important;
+    line-height:1!important;white-space:nowrap!important;
+    transition:opacity .16s ease,transform .2s ease,max-width .2s ease,padding .2s ease!important;
+    pointer-events:none!important;
+  }
+  .nav-item:hover>span:not(.active-dot),
+  .nav-item:focus-visible>span:not(.active-dot){
+    max-width:190px!important;padding:11px 14px!important;
+    opacity:1!important;transform:translate(0,-50%)!important;
+  }
+  .nav-item .active-dot,.sidebar:hover .nav-item .active-dot,.sidebar:focus-within .nav-item .active-dot{
+    position:absolute!important;right:9px!important;top:9px!important;margin:0!important;
+  }
+  .nav-item:hover{background:#34302D!important}
+  .nav-item.active{background:#A65F43!important}
+  .sidebar-bottom{width:100%!important}
+  .sidebar-bottom>.nav-item{margin:0 auto 12px!important}
+  .profile{justify-content:center!important;padding:12px 0 0!important}
+}
