@@ -636,3 +636,131 @@ h1,h2,h3,
  .grades-workspace .grade-course-summary>strong{font-size:19px}
  .grades-workspace .grade-record{grid-template-columns:minmax(0,1fr) auto 30px 30px}
 }
+
+
+/* AURENZA · Tasks / editorial workflow */
+.tasks-workspace{max-width:1500px;margin:0 auto}
+.tasks-workspace>.welcome-row{
+  margin:8px 0 27px;padding:0 0 22px;border-bottom:1px solid #D9D3C9;
+}
+.tasks-workspace>.welcome-row h1{
+  margin:10px 0 8px;font:400 clamp(42px,5vw,68px)/1.02 var(--type-display);
+  letter-spacing:0!important;
+}
+.tasks-workspace>.welcome-row .eyebrow{display:flex;align-items:center;gap:8px;color:#A65F43;font-size:9px;letter-spacing:2px}
+.tasks-workspace>.welcome-row .intro{max-width:620px;color:#77736D;font-size:13px;line-height:1.7}
+.tasks-workspace .tasks-layout{
+  display:grid;grid-template-columns:minmax(280px,.78fr) minmax(0,1.5fr);
+  gap:17px;align-items:start;
+}
+.tasks-workspace .task-editor-panel,.tasks-workspace .task-list-panel{
+  min-width:0;padding:24px;border:1px solid #E2DDD5;border-radius:24px;
+  background:#FBFAF7;box-shadow:0 8px 28px #27231D07;
+}
+.tasks-workspace .panel-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}
+.tasks-workspace .panel-heading h2{margin:0 0 5px;font:400 clamp(25px,2.4vw,33px)/1.08 var(--type-display)}
+.tasks-workspace .panel-heading p{margin:0;color:#89847D;font-size:11px;line-height:1.6}
+.tasks-workspace .focus-icon,.tasks-workspace .course-count{
+  width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;
+  background:#F1E4DC;color:#A65F43;
+}
+.tasks-workspace .course-count{font:600 11px var(--type-interface)}
+.tasks-workspace .task-form{display:grid;gap:9px}
+.tasks-workspace .task-form label{margin-top:7px;color:#625E58;font-size:10px;font-weight:600;letter-spacing:.2px}
+.tasks-workspace .task-form label span{color:#9A938A;font-weight:400}
+.tasks-workspace .task-form input,.tasks-workspace .task-form select,.tasks-workspace .task-form textarea{
+  width:100%;min-height:44px;padding:11px 13px;border:1px solid #DED9D1;border-radius:13px;
+  background:#F7F5F0;color:#292B2D;font:400 12px/1.5 var(--type-interface);
+  outline:none;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.tasks-workspace .task-form textarea{min-height:88px;resize:vertical}
+.tasks-workspace .task-form input:focus,.tasks-workspace .task-form select:focus,.tasks-workspace .task-form textarea:focus,
+.tasks-workspace .checklist-add input:focus{
+  border-color:#A65F43;background:#FFFDF9;box-shadow:0 0 0 3px #A65F4318;outline:none;
+}
+.tasks-workspace .task-form-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+.tasks-workspace .task-form-actions button{
+  min-height:43px;padding:0 16px;border-radius:999px;font:600 11px var(--type-interface);
+}
+.tasks-workspace .task-form-actions .primary-button{background:#A65F43;color:#fff;border:1px solid #A65F43}
+.tasks-workspace .task-form-actions .secondary-button{background:#F1EEE8;color:#514D47;border:1px solid #DED9D1}
+.tasks-workspace .task-filters{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 17px}
+.tasks-workspace .task-filter{
+  display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 11px;
+  border:1px solid #E2DDD5;border-radius:999px;background:#F7F5F0;color:#716B63;
+  font:500 10px var(--type-interface);transition:all .2s ease;
+}
+.tasks-workspace .task-filter span{color:#A29A90;font-size:9px}
+.tasks-workspace .task-filter:hover,.tasks-workspace .task-filter.active{
+  border-color:#C58D73;background:#F1E4DC;color:#914F37;
+}
+.tasks-workspace .task-filter.active span{color:#914F37}
+.tasks-workspace .activity-list{display:grid;gap:12px}
+.tasks-workspace .activity-card{
+  min-width:0;padding:18px;border:1px solid #E6E0D7;border-radius:20px;
+  background:#F8F6F1;transition:transform .2s ease,border-color .2s ease,background .2s ease;
+}
+.tasks-workspace .activity-card:hover{transform:translateY(-2px);border-color:#D7B9A8;background:#FFFDF9}
+.tasks-workspace .activity-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:13px}
+.tasks-workspace .activity-main{min-width:0}
+.tasks-workspace .activity-main>strong{display:block;color:#292B2D;font:400 22px/1.18 var(--type-display);overflow-wrap:anywhere}
+.tasks-workspace .activity-meta{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:9px;color:#89847D;font-size:9px}
+.tasks-workspace .activity-meta>span{display:inline-flex;align-items:center;gap:5px}
+.tasks-workspace .activity-course{color:#6D665E}
+.tasks-workspace .activity-course i{width:7px;height:7px;border-radius:50%}
+.tasks-workspace .activity-status{
+  flex:0 0 auto;padding:7px 10px;border:1px solid #E1DAD0;border-radius:999px;
+  color:#766D62;background:#F1EEE8;font-size:9px;white-space:nowrap;
+}
+.tasks-workspace .activity-status.status-in_progress{border-color:#E6C7A2;background:#F8EEDC;color:#95652F}
+.tasks-workspace .activity-status.status-completed{border-color:#C7D8CA;background:#EAF1E9;color:#55745B}
+.tasks-workspace .activity-description{margin:14px 0 0;color:#706B64;font-size:11px;line-height:1.7;white-space:pre-wrap}
+.tasks-workspace .activity-rubric{margin-top:12px;border-top:1px solid #E7E1D8;padding-top:11px}
+.tasks-workspace .activity-rubric summary{color:#A65F43;font-size:10px;font-weight:600;cursor:pointer}
+.tasks-workspace .activity-rubric p{margin:9px 0 0;color:#706B64;font-size:11px;line-height:1.7;white-space:pre-wrap}
+.tasks-workspace .activity-checklist{margin-top:15px;padding:13px;border:1px solid #E8E2D9;border-radius:15px;background:#F3F0E9}
+.tasks-workspace .activity-checklist-heading{display:flex;align-items:center;gap:7px;color:#716B63;font-size:10px;font-weight:600}
+.tasks-workspace .activity-checklist-heading span{margin-left:auto;color:#A65F43;font-variant-numeric:tabular-nums}
+.tasks-workspace .checklist-row{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #E6E0D7}
+.tasks-workspace .checklist-toggle{
+  width:20px;height:20px;flex:0 0 20px;border:1px solid #CFC7BC;border-radius:50%;
+  display:grid;place-items:center;background:#FBFAF7;color:transparent;
+}
+.tasks-workspace .checklist-toggle.checked{border-color:#A65F43;background:#A65F43;color:#fff}
+.tasks-workspace .checklist-title{flex:1;min-width:0;color:#514D47;font-size:10px;overflow-wrap:anywhere}
+.tasks-workspace .checklist-title.completed{text-decoration:line-through;color:#A39B91}
+.tasks-workspace .checklist-remove{width:25px;height:25px;border:0;border-radius:50%;background:transparent;color:#9A9187}
+.tasks-workspace .checklist-remove:hover{background:#F3E1DC;color:#A74435}
+.tasks-workspace .checklist-add{display:flex;gap:7px;margin-top:10px}
+.tasks-workspace .checklist-add input{
+  flex:1;min-width:0;min-height:36px;padding:0 11px;border:1px solid #DED9D1;
+  border-radius:999px;background:#FBFAF7;color:#292B2D;font:400 10px var(--type-interface);
+}
+.tasks-workspace .checklist-add button{
+  width:36px;height:36px;border:1px solid #D7B9A8;border-radius:50%;
+  display:grid;place-items:center;background:#F1E4DC;color:#A65F43;
+}
+.tasks-workspace .activity-actions{display:flex;align-items:center;gap:7px;margin-top:14px;padding-top:12px;border-top:1px solid #E7E1D8}
+.tasks-workspace .status-select-label{margin-right:auto;color:#89847D;font-size:9px}
+.tasks-workspace .activity-actions select{
+  min-height:33px;max-width:145px;padding:0 9px;border:1px solid #DED9D1;border-radius:999px;
+  background:#FBFAF7;color:#625E58;font:500 9px var(--type-interface);
+}
+.tasks-workspace .course-empty{
+  display:flex;flex-direction:column;align-items:center;gap:9px;padding:45px 16px;
+  color:#89847D;text-align:center;font-size:11px;line-height:1.65;
+}
+.tasks-workspace .course-empty strong{color:#4E4B46;font:400 22px var(--type-display)}
+.tasks-workspace .empty-icon{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#F1E4DC;color:#A65F43}
+.tasks-workspace .course-error{margin-top:14px;padding:11px 14px;border-radius:12px;background:#F9EAE5;color:#9B493B;font-size:11px}
+@media(max-width:1050px){.tasks-workspace .tasks-layout{grid-template-columns:1fr}}
+@media(max-width:720px){
+ .tasks-workspace>.welcome-row h1{font-size:46px}
+ .tasks-workspace .task-editor-panel,.tasks-workspace .task-list-panel{padding:17px;border-radius:19px}
+ .tasks-workspace .activity-card{padding:14px;border-radius:17px}
+ .tasks-workspace .activity-main>strong{font-size:19px}
+ .tasks-workspace .activity-card-top{gap:8px}
+ .tasks-workspace .activity-status{font-size:8px;padding:6px 8px}
+ .tasks-workspace .task-filters{gap:5px}
+ .tasks-workspace .task-filter{font-size:9px;padding:0 9px}
+}
