@@ -371,3 +371,33 @@ p,.intro,.section-heading p,.panel-heading p,
 .primary-button,.text-button,.panel-link,.secondary-button,
 .auth-submit,.signout-button{font-family:var(--type-interface);font-weight:600}
 .editorial-course-card h3{font-family:var(--type-display)!important;font-weight:400!important;font-size:22px;letter-spacing:-.02em}
+
+
+/* AURENZA · More legible editorial display type */
+:root{--type-display:'Newsreader',Georgia,serif}
+h1,h2,h3,
+.section-heading h2,.panel-heading h2,
+.module-hero h1,.calendar-month-header h2,
+.editorial-form-panel .panel-heading h2,
+.editorial-course-list .panel-heading h2{
+  font-family:var(--type-display)!important;
+  font-optical-sizing:auto;
+  font-weight:400!important;
+  letter-spacing:0!important;
+  line-height:1.12;
+}
+.editorial-hero h1,.editorial-hero h1 em{
+  font-family:var(--type-display)!important;
+  font-optical-sizing:auto;
+  font-weight:400!important;
+  letter-spacing:0!important;
+  line-height:1.08;
+}
+.editorial-section-heading h2,.editorial-quick-section h2{font-size:clamp(32px,3vw,44px)}
+.editorial-course-card h3{
+  font-family:var(--type-display)!important;
+  font-size:26px!important;
+  font-weight:400!important;
+  letter-spacing:0!important;
+  line-height:1.15;
+}
