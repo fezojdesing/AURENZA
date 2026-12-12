@@ -401,3 +401,61 @@ h1,h2,h3,
   letter-spacing:0!important;
   line-height:1.15;
 }
+
+
+/* AURENZA · Welcome headline rhythm and handwritten closing */
+.editorial-hero-copy{width:min(920px,82%);padding-top:clamp(42px,5vw,72px);padding-bottom:clamp(42px,5vw,72px)}
+.editorial-hero .eyebrow{margin-bottom:17px}
+.editorial-hero h1{
+  max-width:980px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:0;
+  margin:0;
+  font-size:clamp(62px,7.2vw,108px);
+  line-height:.88!important;
+  letter-spacing:0!important;
+}
+.editorial-hero h1 .greeting-line{
+  display:block;
+  white-space:nowrap;
+  font-family:var(--type-display)!important;
+  font-size:1em;
+  line-height:.88;
+  font-weight:400;
+  letter-spacing:0;
+}
+.editorial-hero h1 .welcome-line{
+  display:block;
+  margin-top:7px;
+  font-family:'DM Sans',Arial,sans-serif!important;
+  font-size:.43em;
+  line-height:1.04;
+  font-weight:500;
+  letter-spacing:-.035em;
+}
+.editorial-hero h1 em{
+  display:block;
+  margin-top:-2px;
+  padding:0 0 .08em .015em;
+  font-family:'Caveat',cursive!important;
+  font-size:1.13em;
+  line-height:.82;
+  font-weight:600;
+  letter-spacing:-.025em;
+  color:#D18B6B;
+}
+.editorial-hero-copy>p{margin-top:22px;max-width:440px;line-height:1.7}
+@media(max-width:1050px){
+  .editorial-hero-copy{width:88%;padding:48px 36px}
+  .editorial-hero h1{font-size:clamp(60px,8.2vw,94px)}
+}
+@media(max-width:720px){
+  .editorial-hero-copy{width:100%;padding:58px 25px 76px}
+  .editorial-hero h1{font-size:clamp(58px,13.5vw,82px);line-height:.88!important}
+  .editorial-hero h1 .greeting-line{white-space:normal}
+  .editorial-hero h1 .welcome-line{font-size:.42em;margin-top:6px}
+  .editorial-hero h1 em{font-size:1.1em;margin-top:0}
+  .editorial-hero-copy>p{margin-top:19px}
+}
